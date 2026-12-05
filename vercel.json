@@ -1,0 +1,7 @@
+{
+  "rewrites": [{ "source": "/r", "destination": "/api/r" }],
+  "functions": {
+    "api/og.js": { "includeFiles": "{api/_data.json,fonts/**}", "maxDuration": 15, "memory": 1024 },
+    "api/r.js": { "includeFiles": "api/_data.json" }
+  }
+}
