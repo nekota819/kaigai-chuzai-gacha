@@ -153,10 +153,10 @@ h1 span{color:var(--accent)}
 .zi .tx small{display:block;font-size:11px;color:var(--mute)}
 .zi .rk{font-size:12px;font-weight:800;color:var(--c1)}
 .cstage{position:fixed;inset:0;height:100dvh;z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 38%,#4a2a7a 0%,#1e1240 55%,#0a0720 100%);padding:8px}
-.cstage.on{display:flex;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.cstage.on{display:flex}
 .cstage.gold{background:radial-gradient(ellipse at 50% 38%,#8a6a10 0%,#3a2a08 55%,#120c02 100%)}
 .cstage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 26px,transparent 26px 52px);pointer-events:none}
-.cskip{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:22px;min-height:44px;padding:0 18px;font-size:14px;z-index:3}
+.cslot{position:relative;z-index:3;display:grid;place-items:center;margin-bottom:env(safe-area-inset-bottom)}.cslot>*{grid-area:1/1}.cskip{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:28px;min-height:56px;padding:14px 40px;font-size:17px;font-weight:700}
 .cbub{position:relative;z-index:2;min-height:70px;max-width:92vw;width:min(94vw,400px);display:flex;align-items:center;justify-content:center;text-align:center;background:#fff8e8;color:#2a1a40;border:4px solid var(--bc,#ffd23f);border-radius:22px;padding:8px 14px;font-weight:800;font-size:19px;line-height:1.35;box-shadow:0 6px 0 rgba(0,0,0,.28);transition:border-color .3s}
 .cbub::after{content:"";position:absolute;left:50%;bottom:-16px;margin-left:-10px;border:10px solid transparent;border-top:14px solid var(--bc,#ffd23f);border-bottom:0}
 .cbub b{font-size:1em;color:#d62839}
@@ -178,7 +178,7 @@ h1 span{color:var(--accent)}
 .bell{transform-box:fill-box;transform-origin:50% 0}
 .cstage.cspin .bell{animation:bl .28s infinite ease-in-out}
 @keyframes bl{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
-.cgo{position:relative;z-index:2;visibility:hidden;border:0;border-radius:28px;min-height:56px;padding:14px 40px;margin-bottom:env(safe-area-inset-bottom);font-size:17px;font-weight:800;color:#fff;background:linear-gradient(#ff6a5f,#d62839);box-shadow:0 5px 0 #8e1220}
+.cgo{position:relative;z-index:2;visibility:hidden;border:0;border-radius:28px;min-height:56px;padding:14px 40px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(#ff6a5f,#d62839);box-shadow:0 5px 0 #8e1220}
 .cgo.on{visibility:visible;animation:gop .8s infinite ease-in-out}
 @keyframes gop{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .cfl{height:.78em;width:1.17em;object-fit:cover;vertical-align:-.08em;margin-right:.25em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
@@ -200,7 +200,6 @@ h1 span{color:var(--accent)}
 </button>
 
 <div class="cstage" id="cstage" aria-hidden="true">
-  <button class="cskip" id="cskip" type="button">スキップ</button>
   <div class="cbub" id="cbub"><span id="cbtxt"></span></div>
   <div class="cbox" id="cbox">
     <svg id="cback" viewBox="0 0 360 500" aria-hidden="true">
@@ -243,7 +242,10 @@ h1 span{color:var(--accent)}
       <g id="chand"><line id="cfing" stroke="#2a1a40" stroke-width="15" stroke-linecap="round"/><line id="cfing2" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle id="cfist" r="17" fill="#fff" stroke="#2a1a40" stroke-width="2.5"/></g>
     </svg>
   </div>
-  <button class="cgo" id="cgo" type="button">辞令をひらく</button>
+  <div class="cslot">
+    <button class="cskip" id="cskip" type="button">スキップ</button>
+    <button class="cgo" id="cgo" type="button">辞令をひらく</button>
+  </div>
 </div>
 
 <div class="imgov" id="imgov"><p>画像を長押しして保存し、投稿に添付してください</p><img id="ovimg" alt="辞令の画像"><button class="btn g" id="ovclose" type="button">閉じる</button></div>
